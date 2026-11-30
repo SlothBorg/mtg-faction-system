@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated visualization
+factions.png
+
+# PyCharm
+.idea

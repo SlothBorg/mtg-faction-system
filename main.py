@@ -1,3 +1,5 @@
+from visualize import visualize
+
 RIVALS = {
     'white': ['red', 'black'],
     'blue': ['red', 'green'],
@@ -92,3 +94,5 @@ if __name__ == "__main__":
     factions = create_factions(faction_count)
 
     print_factions(factions)
+
+    print(f"Saved visualization to {visualize(factions)}")
