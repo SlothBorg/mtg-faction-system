@@ -72,7 +72,7 @@ def draw_colors(ax, factions_by_color):
         lx, ly = x + dx * (DOT_RADIUS + 0.08), y + dy * (DOT_RADIUS + 0.08)
         ha = 'center' if abs(dx) < 0.3 else ('left' if dx > 0 else 'right')
         va = 'bottom' if dy > 0.3 else ('top' if dy < -0.3 else 'center')
-        names = "\n".join(f['name'] for f in factions_by_color[color])
+        names = "\n".join(f.name for f in factions_by_color[color])
         ax.text(lx, ly, names, ha=ha, va=va, color=TEXT_COLOR, fontsize=11,
                 fontweight='bold', linespacing=1.3, zorder=3)
 
@@ -80,7 +80,7 @@ def draw_colors(ax, factions_by_color):
 def visualize(factions_list, output_path="factions.png"):
     factions_by_color = {}
     for faction in factions_list:
-        factions_by_color.setdefault(faction['color'], []).append(faction)
+        factions_by_color.setdefault(faction.color, []).append(faction)
 
     fig, ax = plt.subplots(figsize=(8, 8), facecolor=BACKGROUND)
     ax.set_facecolor(BACKGROUND)
