@@ -1,4 +1,5 @@
 from enum import StrEnum, auto
+from functools import cached_property
 
 
 class Color(StrEnum):
@@ -16,7 +17,7 @@ class Color(StrEnum):
     RED = auto()
     GREEN = auto()
 
-    @property
+    @cached_property
     def wheel_position(self):
         return list(Color).index(self)
 

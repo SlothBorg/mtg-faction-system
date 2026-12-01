@@ -1,4 +1,5 @@
 import math
+from itertools import combinations
 
 import matplotlib
 
@@ -42,17 +43,13 @@ def edge_points(a, b, inset=DOT_RADIUS + 0.03):
 
 
 def draw_relationships(ax, present_colors):
-    for relation, style in (('pals', dict(color=PAL_COLOR, linestyle='-', linewidth=4)),
-                            ('rivals', dict(color=RIVAL_COLOR, linestyle='--', linewidth=3))):
-        seen = set()
-        for color in Color:
-            for other in getattr(color, relation):
-                pair = frozenset((color, other))
-                if pair in seen or not {color, other} <= present_colors:
-                    continue
-                seen.add(pair)
-                xs, ys = edge_points(color_position(color), color_position(other))
-                ax.plot(xs, ys, solid_capstyle='round', dash_capstyle='round', zorder=1, **style)
+    for is_related, style in ((Color.is_pal_of, dict(color=PAL_COLOR, linestyle='-', linewidth=4)),
+                              (Color.is_rival_of, dict(color=RIVAL_COLOR, linestyle='--', linewidth=3))):
+        for color, other in combinations(Color, 2):
+            if not is_related(color, other) or not {color, other} <= present_colors:
+                continue
+            xs, ys = edge_points(color_position(color), color_position(other))
+            ax.plot(xs, ys, solid_capstyle='round', dash_capstyle='round', zorder=1, **style)
 
 
 def draw_colors(ax, factions_by_color):
