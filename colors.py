@@ -3,6 +3,7 @@ from enum import StrEnum, auto
 
 class Color(StrEnum):
     """MTG's five colors, in back of the card order.
+    Allies are the same color
     Pals are neighbors
     Rivals are opposites
 
@@ -30,3 +31,12 @@ class Color(StrEnum):
     @property
     def rivals(self):
         return self._step(2), self._step(-2)
+
+    def is_ally_of(self, other):
+        return other == self
+
+    def is_pal_of(self, other):
+        return other in self.pals
+
+    def is_rival_of(self, other):
+        return other in self.rivals

@@ -9,13 +9,13 @@ class Faction:
     color: Color
 
     def is_ally_of(self, other):
-        return other is not self and other.color == self.color
+        return other is not self and self.color.is_ally_of(other.color)
 
     def is_rival_of(self, other):
-        return other.color in self.color.rivals
+        return self.color.is_rival_of(other.color)
 
     def is_pal_of(self, other):
-        return other.color in self.color.pals
+        return self.color.is_pal_of(other.color)
 
 
 def create_factions(n=5):
