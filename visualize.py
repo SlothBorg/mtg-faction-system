@@ -8,17 +8,14 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle
 
-from main import PALS, RIVALS
-
-# MTG order clockwise..
-COLOR_ORDER = ['white', 'blue', 'black', 'red', 'green']
+from colors import Color
 
 MANA_FILL = {
-    'white': '#f8f1d8',
-    'blue': '#3ea6e6',
-    'black': '#3b3240',
-    'red': '#e0473a',
-    'green': '#4caf50',
+    Color.WHITE: '#f8f1d8',
+    Color.BLUE: '#3ea6e6',
+    Color.BLACK: '#3b3240',
+    Color.RED: '#e0473a',
+    Color.GREEN: '#4caf50',
 }
 
 PAL_COLOR = '#a45ad2'
@@ -32,7 +29,7 @@ DOT_RADIUS = 0.14
 
 def color_position(color):
     """Place each color on a pentagon, starting at the top and going clockwise."""
-    angle = math.pi / 2 - COLOR_ORDER.index(color) * 2 * math.pi / len(COLOR_ORDER)
+    angle = math.pi / 2 - color.wheel_position * 2 * math.pi / len(Color)
     return RADIUS * math.cos(angle), RADIUS * math.sin(angle)
 
 
@@ -45,11 +42,11 @@ def edge_points(a, b, inset=DOT_RADIUS + 0.03):
 
 
 def draw_relationships(ax, present_colors):
-    for relations, style in ((PALS, dict(color=PAL_COLOR, linestyle='-', linewidth=4)),
-                             (RIVALS, dict(color=RIVAL_COLOR, linestyle='--', linewidth=3))):
+    for relation, style in (('pals', dict(color=PAL_COLOR, linestyle='-', linewidth=4)),
+                            ('rivals', dict(color=RIVAL_COLOR, linestyle='--', linewidth=3))):
         seen = set()
-        for color, others in relations.items():
-            for other in others:
+        for color in Color:
+            for other in getattr(color, relation):
                 pair = frozenset((color, other))
                 if pair in seen or not {color, other} <= present_colors:
                     continue
@@ -59,7 +56,7 @@ def draw_relationships(ax, present_colors):
 
 
 def draw_colors(ax, factions_by_color):
-    for color in COLOR_ORDER:
+    for color in Color:
         x, y = color_position(color)
         present = color in factions_by_color
         ax.add_patch(Circle(

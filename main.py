@@ -1,19 +1,5 @@
+from colors import Color
 from visualize import visualize
-
-RIVALS = {
-    'white': ['red', 'black'],
-    'blue': ['red', 'green'],
-    'black': ['green', 'white'],
-    'red': ['white', 'blue'],
-    'green': ['blue', 'black']
-}
-PALS = {
-    'white': ['green', 'blue'],
-    'blue': ['white', 'black'],
-    'black': ['blue', 'red'],
-    'red': ['black', 'green'],
-    'green': ['red', 'white']
-}
 
 
 def prompt_for_count():
@@ -29,7 +15,7 @@ def prompt_for_count():
 
 
 def create_factions(n=5):
-    colors = list(RIVALS)
+    colors = list(Color)
     factions_return = []
     for i in range(n):
         factions_return.append({
@@ -42,7 +28,6 @@ def create_factions(n=5):
 
 def map_factions(factions_list):
     for faction in factions_list:
-        rival_colors = get_faction_rivals(faction['color'])
         faction['allies'] = [
             {'name': other['name'], 'color': other['color']}
             for other in factions_list
@@ -51,24 +36,15 @@ def map_factions(factions_list):
         faction['rivals'] = [
             {'name': other['name'], 'color': other['color']}
             for other in factions_list
-            if other['color'] in rival_colors
+            if other['color'] in faction['color'].rivals
         ]
-        pal_colors = get_faction_pals(faction['color'])
         faction['pals'] = [
             {'name': other['name'], 'color': other['color']}
             for other in factions_list
-            if other['color'] in pal_colors
+            if other['color'] in faction['color'].pals
         ]
 
     return factions_list
-
-
-def get_faction_rivals(color=''):
-    return list(RIVALS.get(color, []))
-
-
-def get_faction_pals(color=''):
-    return list(PALS.get(color, []))
 
 
 def format_faction_list(entries):
