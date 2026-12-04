@@ -26,9 +26,15 @@ def print_factions(factions_list):
         print("-" * len(header))
         print(header)
         print("-" * len(header))
-        print(f"  Allies: {format_faction_list(related(faction, factions_list, Faction.is_ally_of))}")
-        print(f"  Rivals: {format_faction_list(related(faction, factions_list, Faction.is_rival_of))}")
-        print(f"  Pals:   {format_faction_list(related(faction, factions_list, Faction.is_pal_of))}")
+        print(
+            f"  Allies: {format_faction_list(related(faction, factions_list, Faction.is_ally_of))}"
+        )
+        print(
+            f"  Rivals: {format_faction_list(related(faction, factions_list, Faction.is_rival_of))}"
+        )
+        print(
+            f"  Pals:   {format_faction_list(related(faction, factions_list, Faction.is_pal_of))}"
+        )
 
 
 def main():

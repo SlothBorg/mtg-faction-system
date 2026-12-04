@@ -20,10 +20,7 @@ class Faction:
 
 def create_factions(n=5):
     colors = list(Color)
-    return [
-        Faction(name=f"Faction {i}", color=colors[i % len(colors)])
-        for i in range(n)
-    ]
+    return [Faction(name=f"Faction {i}", color=colors[i % len(colors)]) for i in range(n)]
 
 
 def related(faction, factions_list, relation):
