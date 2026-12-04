@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from colors import Color
+from .colors import Color
 
 
 @dataclass(frozen=True)

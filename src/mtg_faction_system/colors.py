@@ -8,7 +8,7 @@ class Color(StrEnum):
     Pals are neighbors
     Rivals are opposites
 
-    See Magic_the_gathering-card_back.jpg
+    See docs/card-back.jpg
     """
 
     WHITE = auto()

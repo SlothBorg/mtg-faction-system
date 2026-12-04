@@ -8,6 +8,13 @@ dependencies = [
     "matplotlib>=3.11.2",
 ]
 
+[project.scripts]
+mtg-factions = "mtg_faction_system.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13"]
+build-backend = "uv_build"
+
 [dependency-groups]
 dev = [
     "mypy",

@@ -1,5 +1,5 @@
-from factions import Faction, create_factions, related
-from visualize import visualize
+from .factions import Faction, create_factions, related
+from .visualize import visualize
 
 
 def prompt_for_count():
@@ -31,10 +31,14 @@ def print_factions(factions_list):
         print(f"  Pals:   {format_faction_list(related(faction, factions_list, Faction.is_pal_of))}")
 
 
-if __name__ == "__main__":
+def main():
     faction_count = prompt_for_count()
     factions = create_factions(faction_count)
 
     print_factions(factions)
 
     print(f"Saved visualization to {visualize(factions)}")
+
+
+if __name__ == "__main__":
+    main()

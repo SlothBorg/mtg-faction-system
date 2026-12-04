@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle
 
-from colors import Color
+from .colors import Color
 
 MANA_FILL = {
     Color.WHITE: '#f8f1d8',
