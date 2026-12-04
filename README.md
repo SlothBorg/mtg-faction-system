@@ -52,7 +52,7 @@ The tool then prints each faction's relationships and saves the diagram as `fact
 
 ### Example output
 
-See [`docs/example.png`](`docs/example.png`)
+See [`docs/example.png`](docs/example.png)
 
 ```
 How many factions to create? 6
