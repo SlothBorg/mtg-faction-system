@@ -10,6 +10,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Circle
 
 from .colors import Color
+from .factions import Faction
 
 MANA_FILL = {
     Color.WHITE: "#f8f1d8",
@@ -94,7 +95,7 @@ def draw_colors(ax, factions_by_color):
 
 
 def visualize(factions_list, output_path="factions.png"):
-    factions_by_color = {}
+    factions_by_color: dict[Color, list[Faction]] = {}
     for faction in factions_list:
         factions_by_color.setdefault(faction.color, []).append(faction)
 
