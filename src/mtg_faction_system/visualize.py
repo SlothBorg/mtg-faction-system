@@ -1,11 +1,11 @@
 import math
+from collections.abc import Callable, Iterable, Mapping
 from itertools import combinations
+from os import PathLike
+from typing import Any
 
-import matplotlib
-
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle
 
@@ -28,14 +28,16 @@ TEXT_COLOR = "#f5ecdf"
 RADIUS = 1.0
 DOT_RADIUS = 0.14
 
+Point = tuple[float, float]
 
-def color_position(color):
+
+def color_position(color: Color) -> Point:
     """Place each color on a pentagon, starting at the top and going clockwise."""
     angle = math.pi / 2 - color.wheel_position * 2 * math.pi / len(Color)
     return RADIUS * math.cos(angle), RADIUS * math.sin(angle)
 
 
-def edge_points(a, b, inset=DOT_RADIUS + 0.03):
+def edge_points(a: Point, b: Point, inset: float = DOT_RADIUS + 0.03) -> tuple[Point, Point]:
     """Trim a line between two dots so it starts and ends at the dot edges."""
     (x1, y1), (x2, y2) = a, b
     length = math.hypot(x2 - x1, y2 - y1)
@@ -43,11 +45,12 @@ def edge_points(a, b, inset=DOT_RADIUS + 0.03):
     return (x1 + ux * inset, x2 - ux * inset), (y1 + uy * inset, y2 - uy * inset)
 
 
-def draw_relationships(ax, present_colors):
-    for is_related, style in (
+def draw_relationships(ax: Axes, present_colors: set[Color]) -> None:
+    styles: tuple[tuple[Callable[[Color, Color], bool], dict[str, Any]], ...] = (
         (Color.is_pal_of, dict(color=PAL_COLOR, linestyle="-", linewidth=4)),
         (Color.is_rival_of, dict(color=RIVAL_COLOR, linestyle="--", linewidth=3)),
-    ):
+    )
+    for is_related, style in styles:
         for color, other in combinations(Color, 2):
             if not is_related(color, other) or not {color, other} <= present_colors:
                 continue
@@ -55,7 +58,7 @@ def draw_relationships(ax, present_colors):
             ax.plot(xs, ys, solid_capstyle="round", dash_capstyle="round", zorder=1, **style)
 
 
-def draw_colors(ax, factions_by_color):
+def draw_colors(ax: Axes, factions_by_color: Mapping[Color, list[Faction]]) -> None:
     for color in Color:
         x, y = color_position(color)
         present = color in factions_by_color
@@ -94,12 +97,16 @@ def draw_colors(ax, factions_by_color):
         )
 
 
-def visualize(factions_list, output_path="factions.png"):
+def visualize(
+    factions_list: Iterable[Faction], output_path: str | PathLike[str] = "factions.png"
+) -> str | PathLike[str]:
     factions_by_color: dict[Color, list[Faction]] = {}
     for faction in factions_list:
         factions_by_color.setdefault(faction.color, []).append(faction)
 
-    fig, ax = plt.subplots(figsize=(8, 8), facecolor=BACKGROUND)
+    # Build the Figure directly rather than through pyplot: no GUI backend or global state.
+    fig = Figure(figsize=(8, 8), facecolor=BACKGROUND)
+    ax = fig.add_subplot()
     ax.set_facecolor(BACKGROUND)
     ax.set_aspect("equal")
     ax.set_xlim(-2.0, 2.0)
@@ -133,5 +140,4 @@ def visualize(factions_list, output_path="factions.png"):
     legend.set_zorder(4)
 
     fig.savefig(output_path, dpi=120, facecolor=BACKGROUND, bbox_inches="tight")
-    plt.close(fig)
     return output_path

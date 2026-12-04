@@ -1,8 +1,10 @@
+from collections.abc import Sequence
+
 from .factions import Faction, create_factions, related
 from .visualize import visualize
 
 
-def prompt_for_count():
+def prompt_for_count() -> int:
     while True:
         raw = input("How many factions to create? ")
         try:
@@ -14,13 +16,13 @@ def prompt_for_count():
         print("Please enter a positive integer.")
 
 
-def format_faction_list(entries):
+def format_faction_list(entries: Sequence[Faction]) -> str:
     if not entries:
         return "none"
     return ", ".join(f"{e.name} ({e.color})" for e in entries)
 
 
-def print_factions(factions_list):
+def print_factions(factions_list: Sequence[Faction]) -> None:
     for faction in factions_list:
         header = f"| {faction.name} [{faction.color.upper()}] |"
         print("-" * len(header))
@@ -37,7 +39,7 @@ def print_factions(factions_list):
         )
 
 
-def main():
+def main() -> None:
     faction_count = prompt_for_count()
     factions = create_factions(faction_count)
 

@@ -1,5 +1,6 @@
+from __future__ import annotations
+
 from enum import StrEnum, auto
-from functools import cached_property
 
 
 class Color(StrEnum):
@@ -17,27 +18,27 @@ class Color(StrEnum):
     RED = auto()
     GREEN = auto()
 
-    @cached_property
-    def wheel_position(self):
+    @property
+    def wheel_position(self) -> int:
         return list(Color).index(self)
 
-    def _step(self, offset):
+    def _step(self, offset: int) -> Color:
         wheel = list(Color)
         return wheel[(self.wheel_position + offset) % len(wheel)]
 
     @property
-    def pals(self):
+    def pals(self) -> tuple[Color, Color]:
         return self._step(-1), self._step(1)
 
     @property
-    def rivals(self):
+    def rivals(self) -> tuple[Color, Color]:
         return self._step(2), self._step(-2)
 
-    def is_ally_of(self, other):
+    def is_ally_of(self, other: Color) -> bool:
         return other == self
 
-    def is_pal_of(self, other):
+    def is_pal_of(self, other: Color) -> bool:
         return other in self.pals
 
-    def is_rival_of(self, other):
+    def is_rival_of(self, other: Color) -> bool:
         return other in self.rivals

@@ -17,9 +17,9 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "mypy",
-    "pytest",
-    "ruff",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.ruff]
@@ -45,6 +45,4 @@ addopts = ["-ra", "--strict-markers"]
 python_version = "3.13"
 warn_unused_ignores = true
 warn_redundant_casts = true
-check_untyped_defs = true
-# Turn on once type hints are added:
-# strict = true
+strict = true
